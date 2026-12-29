@@ -1,0 +1,39 @@
+---
+name: repo-shape
+description: "Use when reviewing an existing repository to put its code, tests, config, and documentation into better shape."
+---
+
+# Repository shaping
+
+Later layers depend on earlier ones; stop early if an unsettled earlier layer would invalidate later work.
+
+## Shared standards
+
+- **Judge by actual outcomes, not internal tidiness.** A part is justified only if changing or removing it worsens an actual outcome for a person, agent, or system interacting with the repo or its outputs, not only an internal property of the repo. Stop when further tidying improves or protects no actual outcome.
+- **Settle ambiguity from the repo first.** Before treating anything as unresolved, check what the repo and its git history already settle within your current scope, and derive the choice from that. Of the missing outside facts, raise the highest-impact ones first and note smaller gaps briefly; leave a minor choice arbitrary where that beats investigating further. Propose confirmed outside facts for the repo.
+- **Do not act on unresolved items.** Unneeded parts are safe to delete only once confirmed unused or superseded. When an item stays unresolved, leave it unedited: do not delete it silently or invent a reason for it.
+
+## Layer 1 — Use and ownership
+
+Work from project context, docs, and top-level entry points rather than implementation internals.
+
+- **Check how the repo's outputs are used.** Check whether the repo records who or what uses its outputs (users, agents, or systems) and how.
+- **Check how the repo is worked on.** Check whether the repo records how maintainers and agents build, verify, and ship changes in it.
+- **Check the user's level of involvement.** Check whether the repo records what the user reads, changes, or decides themselves versus leaves to agents or maintainers. Keep discussions and questions at the level of detail the user wants to be involved with.
+- **Treat missing pieces as high-impact outside facts.** If any of these is missing or contradictory, treat it as a high-impact outside fact.
+
+## Layer 2 — Claims, code, and reality
+
+- **Inspect parts, not whole files.** Look inside each file (code, tests, config, comments, and docs). One file can mix a source of truth (facts or decisions not derivable elsewhere), copies derived from elsewhere, and unneeded parts.
+- **Check claims against what runs.** Compare docs, comments, names, and checks against the code and tests behind them. Flag checks that only test a weaker mode, mock, or subset of what is claimed. When two places disagree, neither wins automatically.
+- **Do not assume live code or passing tests are required.** Code that runs, a test calling it, or stored data nothing reads only shows what exists today, not what must stay or what was rejected. Check what actual outcome it serves, and treat unsettled code as unresolved rather than safe to delete. When the repo or user shows a behavior is unwanted, a test requiring that behavior is wrong and should be fixed or removed with it.
+- **Keep facts that code alone cannot show.** Non-obvious constraints, outside facts that settle choices, and rejected options cannot be read from running code and still need to be written down.
+- **Settle unexplained parts and choices with facts.** For unexplained live code, flags, workarounds, claim disagreements, or arbitrary choices, check the repo's constraints, code, and git history and follow the shared ambiguity rule above.
+
+## Layer 3 — Structure and checks
+
+- **Each source of truth belongs in one place.** Copies that can drift or add upkeep should be removed, replaced with links, imports, or generation, or checked for drift. Common copies include generated output, repeated constants, and prose that restates code. Edits belong in the source of truth, not the copy.
+- **What changes together belongs together.** Code should be grouped by what changes together and shares a lifetime. Docs are organized around their readers: who reads them, in which situation, for what. Temporary plans and notes belong separate from durable docs. A file should be split only when mixing unrelated jobs hurts readers. When one task needs to read two files, a link connects them.
+- **Do not merge things just because they look alike.** Two pieces of code or prose that look similar today are separate if they change for different reasons or have different lifetimes. Keep them separate.
+- **Enforced rules beat prose.** Keep each justified rule by the means `~/.agents/corrections/invariants/CORRECTION.md` ranks (Means, earliest first). Prose is for explaining why.
+- **Notes belong next to what they apply to.** Warnings, invariants, and reasons belong beside the code, type, config key, command, or entry point where someone sees them before acting. Unread notes should be moved or removed.
