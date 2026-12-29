@@ -57,10 +57,10 @@ for dir in "${skill_dirs[@]}"; do
     [[ -L $link ]] || continue
     target=$(readlink "$link")
     [[ $target == "$repo/skills/"* ]] || continue
-    [[ -d $target ]] || rm "$link"
+    [[ -f $target/SKILL.md ]] || rm "$link"
   done
   for skill in "$repo"/skills/*; do
-    [[ -d $skill ]] || continue
+    [[ -f $skill/SKILL.md ]] || continue
     link_one "$skill" "$dir/${skill##*/}"
   done
 done
