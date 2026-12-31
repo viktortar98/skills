@@ -40,6 +40,14 @@ user can see who would do the work.
   that saves the same person five minutes per edit pays for itself after
   twelve edits. Check past edits. Are twelve more likely before the code
   goes away?
+- **Carrying cost.** Fresh agents start without memory of what was temporary
+  and treat active options, flags, docs and code paths in `HEAD` as
+  requirements to preserve, test and work around. That cost depends on
+  whether an item sits in files agents routinely read and edit, not on its
+  size alone. Deleting unused or speculative work from `HEAD` does not lose
+  the idea, because git history keeps it at zero carrying cost. Leave it in
+  `HEAD` only when current use justifies carrying it, or when removing it
+  costs more work or risk than leaving it alone.
 - **Combined changes.** If several improvements reduce the same cost, how
   much would each still save after the largest saving is in place? Also
   look for changes that only help together.
