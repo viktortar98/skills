@@ -1,6 +1,6 @@
 ---
 name: tradeoff-decisions
-description: "Use when the user points you to this skill or you need to design measurement or analyse cost-benefit tradeoffs."
+description: "Use when the user points you to this skill or you need to design measurements, benchmarks, or quantitative comparisons."
 ---
 
 # Deciding from measurements and estimates
@@ -94,7 +94,5 @@ users.
 
 - If you're measuring a program or a machine, read `machine-benchmarks.md` beside this file before
   the first run.
-- If you're weighing software changes or refactorings, read `code-changes.md` beside this file
-  before comparing options.
 - When the decision is reviewed, give the reviewer a write-up to judge from: the options and why,
   the setup, every run or estimate, and the results and how sure you are.

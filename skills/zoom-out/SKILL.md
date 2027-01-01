@@ -36,7 +36,6 @@ on, already handles the same problem elsewhere: reusing a mechanism people alrea
 of its own.
 
 **Comparing.** Compare the options across levels: what each gives the people who use the work,
-what it costs to build and to keep, and what else it changes. The `cost-benefit` skill describes how
-to count those costs; for changes to code, so does
-`~/.agents/skills/tradeoff-decisions/code-changes.md`. Say which option you
-recommend, why, and what would make you choose another.
+what it costs to build and to keep, and what else it changes. The `decision-analysis` skill
+describes how to count those costs and weigh tradeoffs. Say which option you recommend, why, and
+what would make you choose another.
