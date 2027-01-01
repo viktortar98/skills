@@ -1,7 +1,7 @@
 # When people deal with many items
 
 This adds to [SKILL.md](SKILL.md) for activities in which people watch, find, compare or update many
-items, as in lists, tables, dashboards and record screens.
+items, in any kind of product.
 
 - **What does the person do here?** They may be noticing that something needs them, finding one
   item, comparing several, or changing one. Each needs different things in view. A request for a
