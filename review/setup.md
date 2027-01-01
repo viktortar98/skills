@@ -13,7 +13,7 @@ A reviewer finds only what it has read. Set up a review mainly by choosing what 
   - `invariants`: rules kept by weak means instead of the hardest-to-break one.
   - `placement`: lasting text in the wrong place, missing provenance/certainty, or describing history instead of the present.
   - `reader`: prose a reader will not understand on first reading.
-- **Core-flow screens:** When reviewing a screen in a core flow (ranked by the project's record of context), tell the reviewer to walk its flows on the built screen (`screen-design` and `show-screen-change`), not just read code.
+- **Core-flow screens:** When reviewing a screen in a core flow (ranked by the project's record of context), tell the reviewer to walk its flows on the built screen (`interaction-design` and `show-screen-change`), not just read code.
 - **Measurements:** Before collecting results, give the reviewer the user's original goal, the proposed experiment, and the conditions of real use. Ask what decision the results could support, what else could produce the same result, and whether the evidence needed to succeed is available. Checking only that prepared inputs match a specification covers implementation, not whether the measurement answers the question. Tell the user plainly what the results will not show, before they agree to run it and again when reporting or acting on a result.
 - **Split by comparison, not by folder:** When the work is too large for one reviewer, keep every instance of one kind — or one fact and every place it reaches — together in one reviewer, overlapping files where needed.
 - **Run serially:** Evaluate findings (`after-review` skill) and apply changes before starting the next pass, so the next reviewer does not harden work that will be cut or changed.

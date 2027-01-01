@@ -1,6 +1,6 @@
 ---
 name: visual-direction
-description: "Use when you design, stylize, simplify, compare or judge how a drawn world looks (a game, 3D scene, illustration or animation): its surfaces, shapes, light, colours or effects, or when you write the rules of its style. For its menus and other interface, use screen-design."
+description: "Use when you design, stylize, simplify, compare or judge how a drawn world looks (a game, 3D scene, illustration or animation): its surfaces, shapes, light, colours or effects, or when you write the rules of its style. For its menus and other interface, use interaction-design."
 ---
 
 # Directing how a drawn world looks
