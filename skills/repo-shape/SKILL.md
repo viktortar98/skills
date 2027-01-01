@@ -12,6 +12,16 @@ Later layers depend on earlier ones; stop early if an unsettled earlier layer wo
 - **Judge by actual outcomes, not internal tidiness.** A part is justified only if changing or removing it worsens an actual outcome for a person, agent, or system interacting with the repo or its outputs, not only an internal property of the repo. Stop when further tidying improves or protects no actual outcome.
 - **Settle ambiguity from the repo first.** Before treating anything as unresolved, check what the repo and its git history already settle within your current scope, and derive the choice from that. Of the missing outside facts, raise the highest-impact ones first and note smaller gaps briefly; leave a minor choice arbitrary where that beats investigating further. Propose confirmed outside facts for the repo.
 - **Do not act on unresolved items.** Unneeded parts are safe to delete only once confirmed unused or superseded. When an item stays unresolved, leave it unedited: do not delete it silently or invent a reason for it.
+- **Check placement before verifying details.** Before checking claims line by line inside a document, apply Layer 1, `organizing-prose`, and `placement` to decide what belongs in lasting prose at all versus code, command help, a code comment, or git history (`value-of-information`).
+
+## Depth and coverage
+
+On a small scope, check everything directly in one pass. When the repository is too large for one pass to verify claims against code and history without skimming:
+
+- **Pin the state.** Read from a fixed commit or detached worktree so concurrent commits do not churn findings mid-review.
+- **Automate mechanical checks once.** Use a short read-only script to check referenced paths, links, counts, and compact `git log` provenance across the scope instead of repeating those lookups across turns or agents.
+- **Split by shared subject, not by folder or doc section.** After cutting what fails placement, group surviving verification by shared code subsystem or subject so each code area is read once and cross-file disagreements stay together.
+- **Separate recall from calibration (`subagents`).** If you use cheap bounded workers for claim-by-claim evidence gathering against code, disk, and history, keep them to evidence rather than keep/cut verdicts or user questions. Spot-check their load-bearing flags against the cited sources in a stronger pass (`decision-analysis`, `value-of-information`) before proposing edits or asking the user.
 
 ## Layer 1 — Use and ownership
 
@@ -26,7 +36,7 @@ Work from project context, docs, and top-level entry points rather than implemen
 
 - **Inspect parts, not whole files.** Look inside each file (code, tests, config, comments, and docs). One file can mix a source of truth (facts or decisions not derivable elsewhere), copies derived from elsewhere, and unneeded parts.
 - **Check claims against what runs.** Compare docs, comments, names, and checks against the code and tests behind them. Flag checks that only test a weaker mode, mock, or subset of what is claimed. When two places disagree, neither wins automatically.
-- **Do not assume live code or passing tests are required.** Code that runs, a test calling it, or stored data nothing reads only shows what exists today, not what must stay or what was rejected. Check what actual outcome it serves, and treat unsettled code as unresolved rather than safe to delete. When the repo or user shows a behavior is unwanted, a test requiring that behavior is wrong and should be fixed or removed with it.
+- **Do not assume live code, passing tests, or earlier-approved prose are required.** Code that runs, a test calling it, stored data nothing reads, or prose approved earlier only shows what exists today, not what earns its carrying cost (`decision-analysis`). Check what actual outcome it serves, and for prose test it from scratch against `organizing-prose` and `placement`. Earlier approval means proposing the cut or rewrite as a diff, not keeping unneeded text forever. Treat unsettled code as unresolved rather than safe to delete. When the repo or user shows a behavior is unwanted, a test requiring that behavior is wrong and should be fixed or removed with it.
 - **Keep facts that code alone cannot show.** Non-obvious constraints, outside facts that settle choices, and rejected options cannot be read from running code and still need to be written down.
 - **Settle unexplained parts and choices with facts.** For unexplained live code, flags, workarounds, claim disagreements, or arbitrary choices, check the repo's constraints, code, and git history and follow the shared ambiguity rule above.
 
