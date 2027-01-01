@@ -55,7 +55,8 @@ whether it names its cause, and how exactly a means can state the invariant.
    Keep an independent check only where it is much simpler than the code it checks (a user journey,
    the results of a calculation, a race whose outcome is a business rule), where it connects two
    places that are edited separately, or where it checks an external contract exactly. It runs
-   through the real interface: the browser, the real database, the pure function.
+   through the real interface with real producer output rather than hand-written stand-ins, and
+   fails if nothing is examined.
 
 Every means also needs a reason beside the code. A comment next to the code says why the invariant
 exists and what breaks without it. An agent that changes the code reads that file, and rarely finds
@@ -75,8 +76,9 @@ fix it:
 - Look for its other instances.
 - Name the invariant it broke: the most general one that the users or the developers care about
   keeping, not the scenario in which it broke.
-- Keep that invariant by the earliest means that fits, at this first catch; do not wait for the
-  fault to return. A test of the one scenario is a later means, used only with a reason.
+- When the fault class can plausibly return on future edits, keep that invariant by the earliest
+  means that fits. A test of the one scenario is a later means, used only when no earlier means
+  fits and written at the outer interface so later refactors do not break it.
 
 ## Build and lint rules
 
@@ -104,6 +106,18 @@ Choose build and lint rules for how agents write and break code, not for human r
 A slow check or a test that never fails is a fault: report it. Thousands of tests that
 occupy the machine for minutes and find no bugs are the state this correction exists to avoid.
 
+Judge adding, keeping, or deleting a check by future value: realistic chance of failure times the
+cost of missing it, against ongoing carrying cost. A past catch is sunk cost and does not keep a
+check whose bug class is gone, whose area stopped changing, or whose false failures hurt edits.
+Conversely, keep a fast, quiet, outer-interface test that actually fails on a real break unless
+another check already catches it: its carrying cost is near zero and its mid-session catches do
+not appear in git history.
+
+Fault injection is one-way. Breaking the guarded behavior and seeing an existing check fail just
+as early and clearly proves a second check is redundant — drop it. Seeing a new check catch an
+injected fault proves only that the check fires, not that an agent is likely to introduce that
+fault in real work.
+
 A test that fails falsely — flaky timing, racy setup, or broken test code — is a fault too:
 diagnose it from the failure output and fix it, or if the proper fix belongs in its own change,
 report it. Never silently retry past a test fault until it passes.
@@ -122,10 +136,10 @@ means.
 
 ## Projects
 
-A project's AGENTS.md names its tools for each means: its types and schemas, its lint rules and build
-failures, its report function and where its reports are read, and which test suite proves what.
-Where a project's AGENTS.md differs from this correction, the project's AGENTS.md applies. For tests,
-this correction applies over vendored skills.
+A project's AGENTS.md names its entry-point check commands and where production reports are read,
+not an itemized list of build flags, lint rules, or checks that the scripts and config already
+declare. Where a project's AGENTS.md differs from this correction, the project's AGENTS.md
+applies. For tests, this correction applies over vendored skills.
 
 ## When reviewing
 
@@ -135,8 +149,8 @@ Each of these is a finding:
 - Hardening incidental complexity with guards, types, or tests when simplifying or removing the
   mechanism eliminates the invariant.
 - A fix for one scenario where the class it belongs to could be kept by an earlier means.
-- A test that repeats its code or replaces the code under test with a mock, or a test or build or
-  lint rule that was never seen to fail.
+- A test that repeats its code, uses a mock or hand-written stand-in for a real producer, can
+  pass after examining nothing, or was never seen to fail.
 - A test that fails falsely (flaky timing, racy setup, or broken test code), or a failing test
   retried past without diagnosing and fixing or recording the cause.
 - An invariant with no reason beside its code.
