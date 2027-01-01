@@ -28,9 +28,11 @@ instructions. For anything else you expect it to find, identify what would promp
 to look. Use this reader model when deciding what to explain and when assessing a
 reviewer's concerns about missing context.
 
-Knowing how to do something and remembering to do it are separate questions. If agents
-understand a trade-off but repeatedly overlook it at a particular decision, a reminder
-at that point may be enough.
+Knowing how to do something and remembering to do it are separate questions. When agents
+understand a concept or trade-off but overlook it by default at a particular decision,
+cue it by its standard name rather than explaining or teaching it: the name activates
+what the model already knows without adding textbook prose. Cut it only when agents
+already act on it by default (or do no worse without the cue).
 
 ## Decide how much to prescribe
 
